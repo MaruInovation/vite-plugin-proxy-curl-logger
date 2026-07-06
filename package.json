@@ -1,0 +1,48 @@
+{
+  "name": "vite-plugin-proxy-curl-logger",
+  "version": "1.0.1",
+  "description": "A Vite plugin that captures proxy requests as runnable curl commands and logs request/response details for debugging.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc --emitDeclarationOnly && esbuild index.ts --bundle --platform=node --format=esm --outfile=dist/index.js --external:vite --packages=external && esbuild index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs --external:vite --packages=external",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "vite",
+    "vite-plugin",
+    "proxy",
+    "curl",
+    "logger",
+    "debug",
+    "api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "peerDependencies": {
+    "vite": "^4.0.0 || ^5.0.0 || ^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.4.0",
+    "vite": "^5.0.0"
+  }
+}
